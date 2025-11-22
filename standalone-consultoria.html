@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Consultoria - Iniciativa Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #001d4d 0%, #003d99 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 800;
+            color: white;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff 0%, #003d99 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .btn-contactos {
+            background: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
+            color: #001d4d;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-contactos:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #001d4d 0%, #003d99 100%);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .consultoria-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-label {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro-section h2 {
+            font-size: 2rem;
+            color: #001d4d;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Added tabs styling for PME vs Conhecimento/Paixão */
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #e0e0e0;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: #001d4d;
+            border-bottom-color: #00d4ff;
+        }
+
+        .tab-btn:hover {
+            color: #001d4d;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Iframe container for embedded forms */
+        .form-iframe-container {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            min-height: 700px;
+        }
+
+        .form-iframe-container iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        .benefits-section {
+            margin-top: 4rem;
+            padding: 3rem 0;
+        }
+
+        .benefits-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: #001d4d;
+            margin-bottom: 2rem;
+            font-weight: 800;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-color: #00d4ff;
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h4 {
+            font-size: 1.2rem;
+            color: #001d4d;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #001d4d;
+            color: white;
+            padding: 3rem 2rem;
+            border-top: 2px solid #003d99;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .tabs {
+                flex-direction: column;
+                gap: 0;
+                border-bottom: none;
+            }
+
+            .tab-btn {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+                padding: 1rem 1rem;
+            }
+
+            .tab-btn.active {
+                border-left-color: #00d4ff;
+                border-bottom-color: transparent;
+            }
+
+            .form-iframe-container {
+                min-height: 500px;
+                padding: 1rem;
+            }
+
+            .form-iframe-container iframe {
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <div class="logo-img">ID</div>
+                <span>Iniciativa Digital</span>
+            </a>
+            <nav>
+                <a href="/">Início</a>
+                <a href="/servicos">Serviços</a>
+                <a href="/consultoria">Solicitar Consultoria</a>
+                <button class="btn-contactos" onclick="location.href='/contactos'">Contactos</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Consultoria Gratuita</h1>
+            <p>Descubra como podemos ajudar o seu negócio a crescer. Escolha a opção que melhor se aplica e agende uma consultoria 100% gratuita com os nossos especialistas.</p>
+        </section>
+
+        <div class="consultoria-container">
+            <div class="intro-section">
+                <p class="section-label">SOLICITAR CONSULTORIA</p>
+                <h2>Como podemos ajudar?</h2>
+                <p>Durante a consultoria, analisaremos o seu negócio, entenderemos os seus objetivos e criaremos um plano de ação personalizado para que você consiga crescer de forma sustentável.</p>
+            </div>
+
+            <!-- Added tabs to switch between PME and Conhecimento/Paixão forms -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'pmes')">Pequenas e Médias Empresas</button>
+                <button class="tab-btn" onclick="switchTab(event, 'conhecimento')">Tem Algum Conhecimento ou Paixão?</button>
+            </div>
+
+            <!-- PME Form Tab -->
+            <div id="pmes" class="tab-content active">
+                <div class="form-iframe-container">
+                    <iframe src="https://app.iniciativadigital.pt/widget/form/O74gT07PQ5CGl8geCHev" title="Formulário Consultoria PME"></iframe>
+                </div>
+            </div>
+
+            <!-- Conhecimento ou Paixão Form Tab -->
+            <div id="conhecimento" class="tab-content">
+                <div class="form-iframe-container">
+                    <iframe src="https://app.iniciativadigital.pt/widget/form/0NMHdNs2m9gZqtQfewBy" title="Formulário Consultoria Conhecimento/Paixão"></iframe>
+                </div>
+            </div>
+
+            <div class="benefits-section">
+                <h3 class="benefits-title">O que esperar da sua consultoria?</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🎯</div>
+                        <h4>Análise Personalizada</h4>
+                        <p>Analisaremos o seu negócio em detalhe e identificaremos oportunidades de crescimento específicas para você.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">📋</div>
+                        <h4>Plano de Ação</h4>
+                        <p>Criaremos um plano de ação claro e realizável, com passos concretos para alcançar os seus objetivos.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">💡</div>
+                        <h4>Estratégia Eficaz</h4>
+                        <p>Receberá recomendações práticas e estratégias comprovadas que funcionam no seu segmento de negócio.</p>
+                    </div>
+
+                    <div class="benefit-card">
+                        <div class="benefit-icon">✅</div>
+                        <h4>Sem Compromisso</h4>
+                        <p>Esta consultoria é 100% gratuita e sem qualquer compromisso. Você decide o que fazer depois.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <a href="/">Início</a>
+                    <a href="/servicos">Serviços</a>
+                    <a href="/consultoria">Solicitar Consultoria</a>
+                    <a href="/contactos">Contactos</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Serviços Principais</h4>
+                    <a href="/servicos">Gestão de Redes Sociais</a>
+                    <a href="/servicos">Tráfego Pago</a>
+                    <a href="/servicos">Landing Pages</a>
+                    <a href="/servicos">Email Marketing</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>+351 912 557 296</p>
+                    <p>geral@iniciativadigital.pt</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Iniciativa Digital. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(e, tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            e.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

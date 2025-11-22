@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - Iniciativa Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #001d4d 0%, #003d99 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 800;
+            color: white;
+            font-size: 1.1rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff 0%, #003d99 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        .btn-contactos {
+            background: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
+            color: #001d4d;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-contactos:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .services-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-label {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #001d4d;
+            font-weight: 800;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+            bottom: -2px;
+        }
+
+        .tab-btn.active {
+            color: #001d4d;
+            border-bottom-color: #00d4ff;
+        }
+
+        .tab-btn:hover {
+            color: #001d4d;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #00d4ff 0%, #003d99 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #001d4d;
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            margin-bottom: 1rem;
+        }
+
+        .service-link {
+            color: #00d4ff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .service-link:hover {
+            color: #001d4d;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #001d4d 0%, #003d99 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background: #00d4ff;
+            color: #001d4d;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #001d4d;
+            color: white;
+            padding: 3rem 2rem;
+            border-top: 2px solid #003d99;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: #00d4ff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+                gap: 0;
+                border-bottom: none;
+            }
+
+            .tab-btn {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+                padding: 1rem 1rem;
+            }
+
+            .tab-btn.active {
+                border-left-color: #00d4ff;
+                border-bottom-color: transparent;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <div class="logo-img">ID</div>
+                <span>Iniciativa Digital</span>
+            </a>
+            <!-- Fixed header: Removed duplicate "Contactos", added "Solicitar Consultoria" -->
+            <nav>
+                <a href="/">Início</a>
+                <a href="/servicos">Serviços</a>
+                <a href="/consultoria">Solicitar Consultoria</a>
+                <button class="btn-contactos" onclick="location.href='/contactos'">Contactos</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="services-container">
+            <p class="section-label">OS NOSSOS SERVIÇOS</p>
+            <h1>O que fazemos pelos nossos clientes?</h1>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'pmes')">Pequenas e Médias Empresas</button>
+                <button class="tab-btn" onclick="switchTab(event, 'individuos')">Tem Algum Conhecimento ou Paixão?</button>
+            </div>
+
+            <div id="pmes" class="tab-content active">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h3 class="service-title">Gestão de Redes Sociais</h3>
+                        <p class="service-description">Transforme as suas redes sociais numa verdadeira montra de clientes. Criamos publicações e campanhas que geram visibilidade, confiança e novos contactos todos os dias.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🎯</div>
+                        <h3 class="service-title">Gestão de Tráfego</h3>
+                        <p class="service-description">Chegue às pessoas certas, no momento certo. Fazemos campanhas na Meta e no Google que trazem clientes reais até ao seu negócio — sem desperdiçar orçamento.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📄</div>
+                        <h3 class="service-title">Construção de Landing Pages</h3>
+                        <p class="service-description">Deixe de perder oportunidades. Criamos páginas simples e profissionais que convertem visitantes em pedidos de orçamento e novas vendas.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">✉️</div>
+                        <h3 class="service-title">Email Marketing</h3>
+                        <p class="service-description">Mantenha-se na mente dos seus clientes. Automatizamos comunicações que fidelizam, aumentam o retorno e transformam antigos contactos em novas vendas.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🎨</div>
+                        <h3 class="service-title">Design Digital & Edição de Vídeo</h3>
+                        <p class="service-description">Uma imagem profissional vale mais do que mil palavras. Criamos artes e materiais que fazem a sua marca destacar-se.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">⚙️</div>
+                        <h3 class="service-title">Automações e Agentes de IA</h3>
+                        <p class="service-description">Poupe tempo e multiplique resultados com sistemas automáticos que respondem e seguem os seus contactos 24 horas por dia.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📚</div>
+                        <h3 class="service-title">Cursos Online</h3>
+                        <p class="service-description">Tenha conhecimento, mas falte estrutura? Ajudamos a transformar o seu know-how num produto digital completo e lucrativo.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3 class="service-title">Construção de E-Books</h3>
+                        <p class="service-description">Ofereça confiabilidade e conquiste autoridade. Os e-books visuais transformam confiança em vendas.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="individuos" class="tab-content">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📱</div>
+                        <h3 class="service-title">Gestão de Redes Sociais</h3>
+                        <p class="service-description">Crie uma autoridade e venda todos os dias. Criamos uma presença sólida com planeamento de conteúdo e anúncios que transformam seguidores em clientes.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🎯</div>
+                        <h3 class="service-title">Gestão de Tráfego</h3>
+                        <p class="service-description">Apostar em anúncios com estratégia é fundamental. Gerimos o seu tráfego com base em dados reais para garantir retorno em cada euro investido.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📄</div>
+                        <h3 class="service-title">Construção de Landing Pages</h3>
+                        <p class="service-description">Uma boa página é a diferença entre um visitante curioso e um novo cliente. Criamos páginas que comunicam valor e geram ação.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">✉️</div>
+                        <h3 class="service-title">Email Marketing</h3>
+                        <p class="service-description">Os e-mails certos vendem mesmo enquanto dormes. Desenvolvemos campanhas automáticas que fidelizam e geram vendas.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🎨</div>
+                        <h3 class="service-title">Design Digital & Edição de Vídeo</h3>
+                        <p class="service-description">No digital, a primeira impressão é tudo. Criamos visuais profissionais que reforçam a tua autoridade no mercado.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">⚙️</div>
+                        <h3 class="service-title">Automações e Agentes de IA</h3>
+                        <p class="service-description">Imagina responder a todos os interessados em segundos. Criamos automações inteligentes que garantem nenhuma oportunidade se perde.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📚</div>
+                        <h3 class="service-title">Cursos Online</h3>
+                        <p class="service-description">Transforma o teu conhecimento num negócio digital sustentável. Ajudamos a estruturar, lançar e escalar o teu curso online.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">📖</div>
+                        <h3 class="service-title">Construção de E-Books</h3>
+                        <p class="service-description">O e-book é um íman de leads. Criamos e-books que transmitem confiança e aumentam a perceção de valor do teu projeto.</p>
+                        <a href="#" class="service-link">Saber Mais →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h2>Solicite uma Consultoria Gratuita!</h2>
+                <p>Descubra como podemos ajudar o seu negócio.</p>
+                <button class="btn-primary" onclick="location.href='/consultoria'">Agendar Consultoria</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <a href="/">Início</a>
+                    <a href="/servicos">Serviços</a>
+                    <a href="/consultoria">Solicitar Consultoria</a>
+                    <a href="/contactos">Contactos</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Serviços Principais</h4>
+                    <a href="/servicos">Gestão de Redes Sociais</a>
+                    <a href="/servicos">Tráfego Pago</a>
+                    <a href="/servicos">Landing Pages</a>
+                    <a href="/servicos">Email Marketing</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>+351 912 557 296</p>
+                    <p>geral@iniciativadigital.pt</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Iniciativa Digital. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(e, tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            e.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
